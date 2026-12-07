@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mimikara N3 — Học Từ Vựng & Giữ Chuỗi</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfbf7;--line:#ebe6dc;--ink:#2b292d;
+  --pink:#ffd6e0;--pink2:#ff8fab;--blue:#d8f3ff;--green:#dcfce7;--green2:#4ade80;
+  --yellow:#fef08a;--purple:#f3e8ff;--orange:#ffedd5;
+  --sh:4px 4px 0 #2b292d;--sh2:2px 2px 0 #2b292d;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Nunito',sans-serif}
+.jp{font-family:'Noto Sans JP',sans-serif}
+body{color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:24px 24px;padding:16px 14px 90px}
+.wrap{max-width:960px;margin:0 auto}
+.box{background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:18px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:6px 14px;font-weight:800;background:var(--blue);box-shadow:var(--sh2);font-size:.9rem}
+.nav{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{border:2.5px solid var(--ink);border-radius:14px;padding:10px 16px;font-weight:900;background:#fff;cursor:pointer;box-shadow:var(--sh2);font-size:.92rem}
+.tab.act{background:var(--pink);transform:translate(1px,1px)}
+.hide{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.streak-card{background:linear-gradient(135deg,#fff5f7,#fff);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:18px}
+.dots{display:flex;justify-content:space-between;gap:6px;text-align:center;font-size:.78rem;font-weight:800;margin-top:12px}
+.dot{width:32px;height:32px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;background:#fff}
+.dot.on{background:var(--pink2);color:#fff}
+.bar{height:12px;background:#e2e8f0;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--green2);transition:width .3s}
+.srs-banner{background:linear-gradient(135deg,var(--yellow),var(--orange));border:2.5px solid var(--ink);border-radius:18px;padding:16px;margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;box-shadow:var(--sh)}
+.unit-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.u-btn{padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:800;cursor:pointer;font-size:.82rem}
+.u-btn.act{background:var(--blue)}
+.group-card{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px;box-shadow:var(--sh2);cursor:pointer}
+.flashcard{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:var(--sh);padding:24px 18px;text-align:center;min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;cursor:pointer}
+.f-word{font-size:2.4rem;font-weight:900}
+.f-hira{font-size:1.15rem;color:#e11d48;font-weight:800}
+.f-mean{font-size:1.3rem;font-weight:900;color:#1d4ed8;background:var(--blue);padding:6px 16px;border-radius:12px;border:2px solid var(--ink)}
+.f-mnem{background:var(--purple);border:1.5px solid var(--ink);border-radius:12px;padding:8px 12px;font-size:.9rem;width:100%;text-align:left}
+.f-ex{background:#fefce8;border:1.5px dashed #ca8a04;border-radius:12px;padding:10px 14px;font-size:.95rem;text-align:left;width:100%}
+.srs-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.srs-btn{padding:12px 6px;border:2.5px solid var(--ink);border-radius:14px;font-weight:900;cursor:pointer;box-shadow:var(--sh2);font-size:.88rem}
+.quiz-opt{width:100%;text-align:left;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:800;margin-bottom:8px;cursor:pointer;box-shadow:var(--sh2)}
+.quiz-opt.ok{background:var(--green2);color:#fff}
+.quiz-opt.no{background:#fb7185;color:#fff}
+.btn{width:100%;padding:11px;border:2px solid var(--ink);border-radius:12px;font-weight:900;background:var(--green);cursor:pointer;box-shadow:var(--sh2)}
+.btn:disabled{background:#e5e7eb;color:#6b7280;box-shadow:none}
+input,select{border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-weight:700;width:100%}
+.art{width:84px;height:84px;border:2px solid var(--ink);border-radius:20px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:var(--orange)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--green);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font-weight:800;margin:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box top">
+    <div>
+      <h1>🎧 Mimikara Oboeru N3</h1>
+      <small>Học theo nhóm nhỏ • Mẹo nhớ nhanh • Ôn ngắt quãng • Đổi thưởng</small>
+    </div>
+    <div class="pills">
+      <div class="pill">⭐ Cấp <span id="lv">1</span></div>
+      <div class="pill" style="background:var(--yellow)">🪙 <span id="gd">0</span> Xu</div>
+      <div class="pill" style="background:var(--pink)">🔥 Chuỗi <span id="st">0</span> ngày</div>
+    </div>
+  </div>
+
+  <div class="streak-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div>
+        <b>🔥 Tiến độ giữ chuỗi Mimikara N3</b>
+        <div style="font-size:.85rem;color:#57534e">Học xong 1 nhóm từ hoặc thắng 1 vòng bài tập để điểm danh hôm nay! (Bỏ lỡ 1 ngày chuỗi về 0)</div>
+      </div>
+      <span id="today-badge" style="padding:5px 12px;border-radius:99px;border:2px solid var(--ink);font-weight:900;background:#fff;font-size:.85rem">⏳ Chưa điểm danh</span>
+    </div>
+    <div style="margin-top:10px">
+      <small><b id="ms-label">Mốc thưởng tiếp theo: 0/3 ngày</b></small>
+      <div class="bar"><div class="fill" id="ms-bar" style="width:0%"></div></div>
+    </div>
+    <div class="dots" id="week-dots"></div>
+  </div>
+
+  <div class="nav">
+    <button class="tab act" id="t1" onclick="go(1)">📖 Học Từ Vựng & SRS</button>
+    <button class="tab" id="t2" onclick="go(2)">🎮 Trò Chơi Bài Tập</button>
+    <button class="tab" id="t3" onclick="go(3)">🎁 Tiệm Đồ Ăn Vặt (<span id="bg">0</span>)</button>
+  </div>
+
+  <div id="p1">
+    <div class="srs-banner">
+      <div>
+        <h3>🧠 Ôn Hôm Nay (Lặp lại ngắt quãng)</h3>
+        <p id="srs-status" style="font-size:.9rem">Đang kiểm tra các từ sắp quên...</p>
+      </div>
+      <button class="tab" style="background:#fff" onclick="startSRS()">▶ Ôn ngay (<span id="due-cnt">0</span> từ)</button>
+    </div>
+
+    <div id="study-arena" class="hide" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b id="arena-title">Đang học...</b>
+        <button class="tab" style="padding:6px 12px" onclick="closeArena()">✕ Đóng</button>
+      </div>
+      <div class="flashcard" onclick="flipCard()">
+        <div id="fc-front">
+          <div class="f-hira jp" id="fc-hira"></div>
+          <div class="f-word jp" id="fc-kanji"></div>
+          <small style="color:#6b7280;margin-top:10px;display:block">👆 Chạm vào thẻ để lật xem nghĩa, mẹo nhớ & ví dụ</small>
+        </div>
+        <div id="fc-back" class="hide" style="width:100%;display:flex;flex-direction:column;gap:10px;align-items:center">
+          <div class="f-mean" id="fc-mean"></div>
+          <div class="f-mnem" id="fc-mnem"></div>
+          <div class="f-ex jp" id="fc-ex"></div>
+        </div>
+      </div>
+      <button class="tab" style="width:100%;margin-top:10px;background:var(--blue)" onclick="speakJP()">🔊 Nghe phát âm tiếng Nhật</button>
+      <div class="srs-btns">
+        <button class="srs-btn" style="background:#fecdd3" onclick="rateCard(1)">😵 Quên (Lặp lại ngay)</button>
+        <button class="srs-btn" style="background:var(--yellow)" onclick="rateCard(2)">🤔 Hơi nhớ (1 ngày)</button>
+        <button class="srs-btn" style="background:var(--green)" onclick="rateCard(3)">😎 Thuộc làu (3 ngày)</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>📦 Chia Nhóm Từ Vựng (Mỗi nhóm 10 từ)</h3>
+      <p style="font-size:.88rem;color:#57534e;margin:4px 0 12px">Đã nạp <b id="total-words">0</b> từ vựng. Chọn Unit bên dưới để lọc:</p>
+      <div class="unit-filter" id="unit-filter"></div>
+      <div class="grid" id="vocab-groups"></div>
+    </div>
+  </div>
+
+  <div id="p2" class="hide">
+    <div class="box" id="quiz-menu">
+      <h3>🎮 Đấu Trường Bài Tập Mimikara N3</h3>
+      <p style="font-size:.9rem;color:#57534e;margin:6px 0 14px">Làm bài trắc nghiệm tương tác trực tiếp, chấm điểm và giải thích ngay!</p>
+      <div class="grid" id="quiz-list"></div>
+    </div>
+    <div class="box hide" id="quiz-play">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <b id="q-title">Câu hỏi</b>
+        <button class="tab" style="padding:6px 12px" onclick="exitQuiz()">✕ Thoát</button>
+      </div>
+      <p class="jp" id="q-text" style="font-size:1.15rem;font-weight:800;margin-bottom:14px;background:#f8fafc;padding:12px;border-radius:12px;border:2px solid var(--ink)"></p>
+      <div id="q-opts"></div>
+      <div id="q-exp" class="hide" style="margin-top:10px;padding:10px;border-radius:10px;background:#fefce8;border:1.5px solid #ca8a04;font-weight:700"></div>
+      <button class="btn hide" id="q-next" style="margin-top:12px;background:var(--blue)" onclick="nextQ()">Câu tiếp theo ➔</button>
+    </div>
+  </div>
+
+  <div id="p3" class="hide">
+🥤 Latte🍢 Lạp xưởng🍿 Đồ ăn vặt🧋 Trà sữa
+
++ Thêm
+
+
+🎒 Túi Phiếu Đã Đổi
+
+const VOCAB_DB = [];
+const QUIZ_SETS = [];
+VOCAB_DB.push(
+  {id:1,u:"Unit 01 Danh từ A",k:"男性",h:"だんせい",m:"Nam giới, đàn ông",mn:"Đàn (だん) ông tính (せい) tình mạnh mẽ.",ex:"理想の男性と結婚する。(Kết hôn với người đàn ông lý tưởng.)"},
+  {id:2,u:"Unit 01 Danh từ A",k:"女性",h:"じょせい",m:"Nữ giới, phụ nữ",mn:"Nữ (じょ) tính (せい) dịu dàng.",ex:"あの女性はだれですか。(Người phụ nữ kia là ai vậy?)"},
+  {id:3,u:"Unit 01 Danh từ A",k:"高齢",h:"こうれい",m:"Cao tuổi, lớn tuổi",mn:"Cao (こう) niên, tuổi tác (れい).",ex:"祖母は高齢だが、まだとても元気だ。(Bà tôi đã cao tuổi nhưng vẫn rất khỏe.)"},
+  {id:4,u:"Unit 01 Danh từ A",k:"年上",h:"としうえ",m:"Lớn tuổi hơn, bề trên",mn:"Số năm (とし) ở phía trên (うえ).",ex:"彼女は私より三つ年上だ。(Cô ấy lớn hơn tôi 3 tuổi.)"},
+  {id:5,u:"Unit 01 Danh từ A",k:"目上",h:"めうえ",m:"Bề trên, cấp trên",mn:"Ánh mắt (め) nhìn lên trên (うえ) kính trọng.",ex:"目上の人には敬語で話したほうがいい。(Nên nói kính ngữ với người bề trên.)"},
+  {id:6,u:"Unit 01 Danh từ A",k:"先輩",h:"せんぱい",m:"Tiền bối, đàn anh/chị",mn:"Người đi trước (せん) trong nhóm (ぱい).",ex:"職場では彼のほうが先輩だ。(Ở nơi làm việc anh ấy là tiền bối.)"},
+  {id:7,u:"Unit 01 Danh từ A",k:"後輩",h:"こうはい",m:"Hậu bối, đàn em",mn:"Người đi sau (こう) trong nhóm (はい).",ex:"田中さんは私の後輩です。(Tanaka là hậu bối của tôi.)"},
+  {id:8,u:"Unit 01 Danh từ A",k:"上司",h:"じょうし",m:"Cấp trên, sếp",mn:"Người cai quản (し) ở cấp trên (じょう).",ex:"上司に相談してから決定する。(Bàn bạc với cấp trên rồi mới quyết định.)"},
+  {id:9,u:"Unit 01 Danh từ A",k:"相手",h:"あいて",m:"Đối phương, đối thủ",mn:"Bàn tay (て) đối diện (あい) mình.",ex:"相手の目を見て話す。(Nhìn vào mắt đối phương để nói chuyện.)"},
+  {id:10,u:"Unit 01 Danh từ A",k:"知り合い",h:"しりあい",m:"Người quen",mn:"Biết (しり) và gặp gỡ (あい) nhau.",ex:"知り合いに息子の就職を頼む。(Nhờ người quen xin việc cho con trai.)"},
+  {id:11,u:"Unit 01 Danh từ A",k:"友人",h:"ゆうじん",m:"Bạn bè, bằng hữu",mn:"Hữu (ゆう) nhân (じん) = bạn thân.",ex:"ええ、学生時代の友人です。(Vâng, là bạn thời sinh viên.)"},
+  {id:12,u:"Unit 01 Danh từ A",k:"仲",h:"なか",m:"Mối quan hệ, tình cảm",mn:"Chữ Nhân (亻) đứng giữa (中) gắn kết hai người.",ex:"私は山本さんと仲がいい。(Tôi có quan hệ rất thân với anh Yamamoto.)"},
+  {id:13,u:"Unit 01 Danh từ A",k:"生年月日",h:"せいねんがっぴ",m:"Ngày tháng năm sinh",mn:"Sinh (せい) năm (ねん) tháng (がっ) ngày (ぴ).",ex:"書類に生年月日を記入する。(Điền ngày tháng năm sinh vào hồ sơ.)"},
+  {id:14,u:"Unit 01 Danh từ A",k:"誕生",h:"たんじょう",m:"Sự ra đời, chào đời",mn:"Ngày sinh (たん) ra cuộc sống (じょう) mới.",ex:"結婚2年目に子どもが誕生した。(Năm thứ 2 kết hôn thì em bé chào đời.)"},
+  {id:15,u:"Unit 01 Danh từ A",k:"年",h:"とし",m:"Năm, tuổi tác",mn:"Đọc là とし khi chỉ tuổi tác hoặc năm tháng.",ex:"父は年より若く見える。(Bố tôi trông trẻ hơn tuổi.)"},
+  {id:16,u:"Unit 01 Danh từ A",k:"出身",h:"しゅっしん",m:"Xuất thân, quê quán",mn:"Xuất (しゅっ) phát điểm của bản thân (しん).",ex:"ご出身はどちらですか。(Quê quán của bạn ở đâu?)"},
+  {id:17,u:"Unit 01 Danh từ A",k:"故郷",h:"こきょう",m:"Quê hương, cố hương",mn:"Cố (こ) hương (きょう) nơi chôn nhau cắt rốn.",ex:"もう何年も故郷に帰っていない。(Đã nhiều năm rồi chưa về quê hương.)"},
+  {id:18,u:"Unit 01 Danh từ A",k:"成長",h:"せいちょう",m:"Trưởng thành, phát triển",mn:"Thành (せい) người lớn (ちょう - trưởng).",ex:"子どもの成長を喜ぶ。(Vui mừng trước sự trưởng thành của con.)"},
+  {id:19,u:"Unit 01 Danh từ A",k:"成人",h:"せいじん",m:"Người trưởng thành (20 tuổi)",mn:"Thành (せい) nhân (じん).",ex:"日本では二十歳以上の人を成人という。(Ở Nhật người từ 20 tuổi trở lên gọi là thành nhân.)"},
+  {id:20,u:"Unit 01 Danh từ A",k:"合格",h:"ごうかく",m:"Thi đỗ, đạt tiêu chuẩn",mn:"Hợp (ごう) với quy cách (かく) đề ra.",ex:"大学に合格する。(Thi đỗ đại học.)"},
+  {id:21,u:"Unit 01 Danh từ A",k:"進学",h:"しんがく",m:"Học lên cao",mn:"Tiến (しん) lên bậc học (がく) cao hơn.",ex:"大学院に進学する。(Học lên cao học.)"},
+  {id:22,u:"Unit 01 Danh từ A",k:"退学",h:"たいがく",m:"Bỏ học, thôi học",mn:"Rút lui (たい) khỏi việc học (がく).",ex:"病気で大学を退学した。(Bỏ học đại học vì bị bệnh.)"},
+  {id:23,u:"Unit 01 Danh từ A",k:"就職",h:"しゅうしょく",m:"Tìm việc làm, nhận việc",mn:"Bắt đầu vào (しゅう) chức vụ/công việc (しょく).",ex:"旅行会社に就職する。(Xin vào làm ở công ty du lịch.)"},
+  {id:24,u:"Unit 01 Danh từ A",k:"退職",h:"たいしょく",m:"Nghỉ việc, nghỉ hưu",mn:"Rút lui (たい) khỏi chức vụ (しょく).",ex:"長年勤めた会社を退職した。(Nghỉ việc ở công ty đã gắn bó nhiều năm.)"},
+  {id:25,u:"Unit 01 Danh từ A",k:"失業",h:"しつぎょう",m:"Thất nghiệp",mn:"Đánh mất (しつ) nghề nghiệp (ぎょう).",ex:"会社が倒産して失業した。(Công ty phá sản nên bị thất nghiệp.)"},
+  {id:26,u:"Unit 01 Danh từ A",k:"残業",h:"ざんぎょう",m:"Làm thêm giờ, tăng ca",mn:"Công việc (ぎょう) còn sót lại (ざん).",ex:"残業が多くて疲れた。(Làm thêm giờ nhiều nên mệt.)"},
+  {id:27,u:"Unit 01 Danh từ A",k:"生活",h:"せいかつ",m:"Cuộc sống, sinh hoạt",mn:"Sinh (せい) hoạt (かつ) hằng ngày.",ex:"健康的な生活を送る。(Sống một cuộc sống lành mạnh.)"},
+  {id:28,u:"Unit 01 Danh từ A",k:"通勤",h:"つうきん",m:"Đi làm (hằng ngày)",mn:"Đi lại thông suốt (つう) để làm việc (きん).",ex:"毎日1時間かけて通勤している。(Mỗi ngày mất 1 tiếng để đi làm.)"},
+  {id:29,u:"Unit 01 Danh từ A",k:"学歴",h:"がくれき",m:"Học vấn, trình độ học vấn",mn:"Lý lịch (れき) học tập (がく).",ex:"学歴が高くても、実力があるかどうかはわからない。(Dù học vấn cao cũng chưa chắc có thực lực.)"},
+  {id:30,u:"Unit 01 Danh từ A",k:"給料",h:"きゅうりょう",m:"Tiền lương",mn:"Khoản tiền cung cấp (きゅう) làm phí sinh hoạt (りょう).",ex:"会社から給料をもらう。(Nhận lương từ công ty.)"},
+  {id:31,u:"Unit 01 Danh từ A",k:"面接",h:"めんせつ",m:"Phỏng vấn",mn:"Gặp mặt (めん) trực tiếp (せつ).",ex:"きょう、会社の人との面接がある。(Hôm nay có buổi phỏng vấn với người của công ty.)"},
+  {id:32,u:"Unit 01 Danh từ A",k:"休憩",h:"きゅうけい",m:"Nghỉ giải lao",mn:"Nghỉ ngơi (きゅう) lấy hơi (けい).",ex:"ではここで、10分間の休憩です。(Vậy chúng ta nghỉ giải lao 10 phút tại đây.)"},
+  {id:33,u:"Unit 01 Danh từ A",k:"観光",h:"かんこう",m:"Tham quan, du lịch",mn:"Ngắm nhìn (かん) cảnh đẹp ánh sáng (こう).",ex:"先週、京都を観光してまわった。(Tuần trước tôi đã đi tham quan quanh Kyoto.)"},
+  {id:34,u:"Unit 01 Danh từ A",k:"帰国",h:"きこく",m:"Về nước",mn:"Quay trở về (き) đất nước (こく).",ex:"今度の正月には帰国するつもりだ。(Tết tới tôi dự định sẽ về nước.)"},
+  {id:35,u:"Unit 01 Danh từ A",k:"帰省",h:"きせい",m:"Về quê thăm gia đình",mn:"Trở về (き) thăm hỏi (せい) cha mẹ.",ex:"お盆にはふるさとに帰省する日本人が多い。(Vào lễ Obon nhiều người Nhật về quê thăm nhà.)"},
+  {id:36,u:"Unit 01 Danh từ A",k:"帰宅",h:"きたく",m:"Về nhà",mn:"Quay về (き) nhà ở (たく).",ex:"毎日忙しくて帰宅が遅い。(Ngày nào cũng bận nên về nhà muộn.)"},
+  {id:37,u:"Unit 01 Danh từ A",k:"参加",h:"さんか",m:"Tham gia",mn:"Tham (さん) dự và thêm vào (か).",ex:"ボランティア活動に参加する。(Tham gia hoạt động tình nguyện.)"},
+  {id:38,u:"Unit 01 Danh từ A",k:"出席",h:"しゅっせき",m:"Có mặt, tham dự",mn:"Xuất hiện (しゅっ) tại chỗ ngồi (せき).",ex:"ミーティングに出席する。(Tham dự cuộc họp.)"},
+  {id:39,u:"Unit 01 Danh từ A",k:"欠席",h:"けっせき",m:"Vắng mặt, nghỉ học",mn:"Thiếu vắng (けつ) tại chỗ ngồi (せき).",ex:"授業を欠席する。(Nghỉ học tiết học.)"},
+  {id:40,u:"Unit 01 Danh từ A",k:"遅刻",h:"ちこく",m:"Đến muộn, đi trễ",mn:"Chậm trễ (ち) so với thời khắc (こく).",ex:"寝坊して授業に遅刻する。(Ngủ quên nên đi học muộn.)"},
+  {id:41,u:"Unit 01 Danh từ A",k:"化粧",h:"けしょう",m:"Trang điểm",mn:"Hóa (け) trang điểm tô (しょう).",ex:"毎日、お化粧に何分ぐらいかけていますか。(Mỗi ngày bạn mất khoảng bao nhiêu phút trang điểm?)"},
+  {id:42,u:"Unit 01 Danh từ A",k:"計算",h:"けいさん",m:"Tính toán",mn:"Kế (けい) toán (さん) con số.",ex:"旅行にいくらかかるか計算する。(Tính toán xem chuyến du lịch tốn bao nhiêu tiền.)"},
+  {id:43,u:"Unit 01 Danh từ A",k:"計画",h:"けいかく",m:"Kế hoạch",mn:"Kế (けい) hoạch (かく) vạch ra sẵn.",ex:"来年の計画を立てる。(Lập kế hoạch cho năm tới.)"},
+  {id:44,u:"Unit 01 Danh từ A",k:"成功",h:"せいこう",m:"Thành công",mn:"Hoàn thành (せい) công trạng (こう).",ex:"実験に成功する。(Thí nghiệm thành công.)"},
+  {id:45,u:"Unit 01 Danh từ A",k:"失敗",h:"しっぱい",m:"Thất bại",mn:"Đánh mất (しつ) và thua cuộc (ぱい).",ex:"入試に失敗する。(Thi trượt kỳ thi tuyển sinh.)"},
+  {id:46,u:"Unit 01 Danh từ A",k:"準備",h:"じゅんび",m:"Chuẩn bị",mn:"Chuẩn (じゅん) bị (び) sẵn sàng.",ex:"会議の資料を準備する。(Chuẩn bị tài liệu cuộc họp.)"},
+  {id:47,u:"Unit 01 Danh từ A",k:"整理",h:"せいり",m:"Sắp xếp, dọn dẹp",mn:"Chỉnh đốn (せい) cho có trật tự hợp lý (り).",ex:"勉強の前に机の上を整理する。(Dọn dẹp bàn học trước khi học bài.)"},
+  {id:48,u:"Unit 01 Danh từ A",k:"注文",h:"ちゅうもん",m:"Đặt hàng, gọi món",mn:"Chú ý (ちゅう) ghi chép văn bản (もん) yêu cầu.",ex:"喫茶店でコーヒーを注文する。(Gọi cà phê ở quán nước.)"},
+  {id:49,u:"Unit 01 Danh từ A",k:"貯金",h:"ちょきん",m:"Tiết kiệm tiền, tiền gửi",mn:"Tích trữ (ちょ) tiền vàng (きん).",ex:"銀行にボーナスを貯金する。(Gửi tiết kiệm tiền thưởng vào ngân hàng.)"},
+  {id:50,u:"Unit 01 Danh từ A",k:"徹夜",h:"てつや",m:"Thức trắng đêm",mn:"Suốt (てつ) cả đêm (や).",ex:"徹夜で勉強する。(Thức trắng đêm để học bài.)"},
+  {id:51,u:"Unit 01 Danh từ A",k:"引っ越し",h:"ひっこし",m:"Chuyển nhà",mn:"Kéo (ひっ) vượt qua (こし) chỗ ở mới.",ex:"東京から横浜へ引っ越しする。(Chuyển nhà từ Tokyo sang Yokohama.)"},
+  {id:52,u:"Unit 01 Danh từ A",k:"身長",h:"しんちょう",m:"Chiều cao",mn:"Độ dài (ちょう) của cơ thể (しん).",ex:"兄は身長が高い。(Anh trai tôi có chiều cao tốt.)"},
+  {id:53,u:"Unit 01 Danh từ A",k:"体重",h:"たいじゅう",m:"Cân nặng",mn:"Trọng lượng (じゅう) của cơ thể (たい).",ex:"父の体重は60キロだ。(Cân nặng của bố tôi là 60 kg.)"},
+  {id:54,u:"Unit 01 Danh từ A",k:"けが",h:"けが",m:"Vết thương, bị thương",mn:"Ngã trầy xước gọi là けが.",ex:"転んで足にけがをした。(Bị ngã nên bị thương ở chân.)"},
+  {id:55,u:"Unit 01 Danh từ A",k:"会",h:"かい",m:"Buổi tiệc, hội họp",mn:"Hội (かい) tụ mọi người lại.",ex:"忘年会を開く。(Tổ chức tiệc tất niên.)"},
+  {id:56,u:"Unit 01 Danh từ A",k:"趣味",h:"しゅみ",m:"Sở thích, gu thẩm mỹ",mn:"Hứng thú (しゅ) và mùi vị (み) yêu thích.",ex:"趣味は読書です。(Sở thích của tôi là đọc sách.)"},
+  {id:57,u:"Unit 01 Danh từ A",k:"興味",h:"きょうみ",m:"Hứng thú, sự quan tâm",mn:"Hứng khởi (きょう) tìm hiểu mùi vị (み).",ex:"私は歴史に興味がある。(Tôi có hứng thú với lịch sử.)"},
+  {id:58,u:"Unit 01 Danh từ A",k:"思い出",h:"おもいで",m:"Kỷ niệm, hồi ức",mn:"Những suy nghĩ (おもい) bước ra (で) từ quá khứ.",ex:"子どものころの思い出。(Kỷ niệm thời thơ ấu.)"},
+  {id:59,u:"Unit 01 Danh từ A",k:"冗談",h:"じょうだん",m:"Câu nói đùa, chuyện đùa",mn:"Câu chuyện (だん) thừa thãi vui vẻ (じょう).",ex:"冗談を言ったら、みんなが本気にした。(Nói đùa mà mọi người tưởng thật.)"},
+  {id:60,u:"Unit 01 Danh từ A",k:"目的",h:"もくてき",m:"Mục đích",mn:"Đôi mắt (もく) nhắm thẳng hồng tâm (てき).",ex:"日本に来た目的は大学への入学だ。(Mục đích đến Nhật là để nhập học đại học.)"}
+);
+
+QUIZ_SETS.push(
+  {
+    id:"u1_1", title:"Unit 01: Trắc nghiệm trợ từ & cụm từ", desc:"Luyện tập điền trợ từ chuẩn theo đáp án sách",
+    qs:[
+      {q:"部下が上司（　）えんりょする。",opts:["に","を","で","と"],ans:0,exp:"Đáp án: に (上司に遠慮する: ngại ngùng với cấp trên)."},
+{q:"試験（　）合格する。",opts:["を","に","で","が"],ans:1,exp:"Đáp án: に (試験に合格する: thi đỗ kỳ thi)."},
+{q:"スポーツ大会（　）参加する。",opts:["を","と","に","で"],ans:2,exp:"Đáp án: に (大会に参加する: tham gia đại hội)."},
+{q:"私は田中さんの意見（　）賛成です。",opts:["を","に","で","と"],ans:1,exp:"Đáp án: に (意見に賛成する: tán thành ý kiến)."},
+{q:"私は歴史（　）興味（　）ある。",opts:["に・が","を・が","が・に","と・を"],ans:0,exp:"Đáp án: に・が (歴史に興味がある: có hứng thú với lịch sử)."}
+]
+},
+{
+id:"u1_2", title:"Unit 01: Từ đồng nghĩa & Cách dùng", desc:"Dạng bài chọn từ gần nghĩa chuẩn đề JLPT N3",
+qs:[
+{q:"ひさしぶりに引き出しの中を【整理した】。",opts:["あげた","かたづけた","ならべた","みがいた"],ans:1,exp:"整理する = かたづける (dọn dẹp, sắp xếp ngăn nắp)."},
+{q:"この美術館の中ではたばこは【ごえんりょください】。",opts:["もらわないで","持たないで","すわないで","しずかにして"],ans:2,exp:"たばこはご遠慮ください = xin vui lòng không hút thuốc."},
+{q:"どんなに【努力しても】西村さんには勝てない。",opts:["がんばっても","つとめても","がまんしても","きぼうしても"],ans:0,exp:"努力する = がんばる (nỗ lực, cố gắng)."},
+{q:"あの人は約束を【守らない】ことが多いので、嫌われている。",opts:["見ない","知らない","こわす","やぶる"],ans:3,exp:"約束を守らない = 約束をやぶる (thất hứa)."},
+{q:"いろいろな【方法】をためしてみたが、なかなかやせられない。",opts:["しゅるい","つごう","やりかた","ぐあい"],ans:2,exp:"方法 = やりかた (phương pháp, cách làm)."}
+]
+}
+);
+VOCAB_DB.push( {id:61,u:"Unit 01 Danh từ A",k:"約束",h:"やくそく",m:"Lời hứa, cuộc hẹn",mn:"Giao ước (やく) ràng buộc (そく) hai người.",ex:"友達と映画を見る約束をした。(Tôi đã hẹn đi xem phim với bạn.)"}, {id:62,u:"Unit 01 Danh từ A",k:"おしゃべり",h:"おしゃべり",m:"Tán gẫu, nói chuyện phiếm",mn:"Nói (しゃべり) rôm rả suốt buổi.",ex:"カフェで友達とおしゃべりする。(Tán gẫu với bạn ở quán cà phê.)"}, {id:63,u:"Unit 01 Danh từ A",k:"遠慮",h:"えんりょ",m:"Ngại ngùng, khách sáo",mn:"Suy nghĩ (りょ - lự) xa xôi (えん - viễn) nên ngại.",ex:"どうぞ遠慮しないで食べてください。(Xin đừng ngại, hãy ăn tự nhiên đi.)"}, {id:64,u:"Unit 01 Danh từ A",k:"我慢",h:"がまん",m:"Chịu đựng, nhẫn nhịn",mn:"Cái tôi (が - ngã) kiềm chế chậm lại (まん - mạn).",ex:"歯が痛いのを我慢する。(Chịu đựng cơn đau răng.)"}, {id:65,u:"Unit 01 Danh từ A",k:"迷惑",h:"めいわく",m:"Phiền phức, làm phiền",mn:"Làm người khác lạc lối (めい - mê) và bối rối (わく - hoặc).",ex:"ほかの人に迷惑をかけてはいけない。(Không được làm phiền người khác.)"}, {id:66,u:"Unit 01 Danh từ A",k:"希望",h:"きぼう",m:"Hy vọng, nguyện vọng",mn:"Mong mỏi (き) nhìn về tương lai (ぼう - vọng).",ex:"希望の大学に合格する。(Đỗ vào trường đại học mơ ước.)"}, {id:67,u:"Unit 01 Danh từ A",k:"夢",h:"ゆめ",m:"Giấc mơ, ước mơ",mn:"Buổi tối (夕) nhắm mắt (目) mơ mộng.",ex:"将来の夢は医者になることだ。(Ước mơ tương lai là trở thành bác sĩ.)"}, {id:68,u:"Unit 01 Danh từ A",k:"賛成",h:"さんせい",m:"Tán thành, đồng ý",mn:"Cùng góp sức (さん) làm nên việc (せい).",ex:"私はその意見に賛成です。(Tôi tán thành ý kiến đó.)"}, {id:69,u:"Unit 01 Danh từ A",k:"反対",h:"はんたい",m:"Phản đối, ngược lại",mn:"Quay ngược (はん) đối đầu (たい) lại.",ex:"父は私の留学に反対している。(Bố tôi đang phản đối việc tôi đi du học.)"}, {id:70,u:"Unit 01 Danh từ A",k:"想像",h:"そうぞう",m:"Tưởng tượng",mn:"Suy nghĩ (そう) ra hình tượng (ぞう) trong đầu.",ex:"10年後の自分を想像する。(Tưởng tượng bản thân 10 năm sau.)"}, {id:71,u:"Unit 01 Danh từ A",k:"努力",h:"どりょく",m:"Nỗ lực, cố gắng",mn:"Dùng sức lực (りょく) cố gắng hết mình (ど).",ex:"合格するために毎日努力する。(Nỗ lực mỗi ngày để thi đỗ.)"}, {id:72,u:"Unit 01 Danh từ A",k:"太陽",h:"たいよう",m:"Mặt trời",mn:"Khối ánh sáng dương (よう) to lớn (たい).",ex:"太陽が東から昇る。(Mặt trời mọc ở đằng đông.)"}, {id:73,u:"Unit 01 Danh từ A",k:"地球",h:"ちきゅう",m:"Trái đất",mn:"Quả cầu (きゅう) đất đai (ち).",ex:"地球は太陽の周りを回っている。(Trái đất quay quanh mặt trời.)"}, {id:74,u:"Unit 01 Danh từ A",k:"温度",h:"おんど",m:"Nhiệt độ",mn:"Mức độ (ど) ấm nóng (おん).",ex:"部屋の温度を25度にする。(Chỉnh nhiệt độ phòng thành 25 độ.)"}, {id:75,u:"Unit 01 Danh từ A",k:"湿度",h:"しつど",m:"Độ ẩm",mn:"Mức độ (ど) ẩm ướt (しつ).",ex:"日本は夏になると湿度が高くなる。(Ở Nhật vào mùa hè độ ẩm trở nên cao.)"}, {id:76,u:"Unit 01 Danh từ A",k:"湿気",h:"しっけ",m:"Hơi ẩm, khí ẩm",mn:"Hơi khí (け) ẩm ướt (しっ).",ex:"押し入れに湿気がたまる。(Hơi ẩm tích tụ trong tủ âm tường.)"}, {id:77,u:"Unit 01 Danh từ A",k:"梅雨",h:"つゆ",m:"Mùa mưa (tháng 6 ở Nhật)",mn:"Mùa mưa (雨) lúc quả mơ (梅) chín.",ex:"6月は梅雨の季節だ。(Tháng 6 là mùa mưa ngâu.)"}, {id:78,u:"Unit 01 Danh từ A",k:"かび",h:"かび",m:"Nấm mốc",mn:"Mùa mưa ẩm ướt dễ mọc かび (mốc).",ex:"パンにかびが生えた。(Bánh mì bị mọc mốc rồi.)"}, {id:79,u:"Unit 01 Danh từ A",k:"暖房",h:"だんぼう",m:"Máy sưởi, sưởi ấm",mn:"Làm ấm (だん) căn phòng (ぼう).",ex:"寒いので暖房をつける。(Vì lạnh nên bật máy sưởi.)"}, {id:80,u:"Unit 01 Danh từ A",k:"冷房",h:"れいぼう",m:"Máy lạnh, điều hòa mát",mn:"Làm lạnh (れい) căn phòng (ぼう).",ex:"夏は冷房がないと眠れない。(Mùa hè không có điều hòa thì không ngủ được.)"}, {id:81,u:"Unit 01 Danh từ A",k:"皮",h:"かわ",m:"Vỏ (cây, quả), da",mn:"Lớp bao bọc bên ngoài gọi là 皮.",ex:"りんごの皮をむく。(Gọt vỏ táo.)"}, {id:82,u:"Unit 01 Danh từ A",k:"缶",h:"かん",m:"Lon, hộp thiếc",mn:"Đọc giống chữ 'can' (lon nước).",ex:"空き缶はゴミ箱に捨ててください。(Hãy vứt lon rỗng vào thùng rác.)"}, {id:83,u:"Unit 01 Danh từ A",k:"画面",h:"がめん",m:"Màn hình",mn:"Bề mặt (めん) hiển thị hình ảnh (が).",ex:"パソコンの画面を長く見ると目が疲れる。(Nhìn màn hình máy tính lâu sẽ mỏi mắt.)"}, {id:84,u:"Unit 01 Danh từ A",k:"番組",h:"ばんぐみ",m:"Chương trình (tivi, radio)",mn:"Tổ hợp (ぐみ) các tiết mục theo số thứ tự (ばん).",ex:"好きなテレビ番組を見る。(Xem chương trình tivi yêu thích.)"}, {id:85,u:"Unit 01 Danh từ A",k:"記事",h:"きじ",m:"Bài báo, tin tức",mn:"Ghi chép (き) lại sự việc (じ).",ex:"新聞の記事を読む。(Đọc bài báo trên báo giấy.)"}, {id:86,u:"Unit 01 Danh từ A",k:"途中",h:"とちゅう",m:"Giữa đường, đang dở chừng",mn:"Ở khoảng giữa (ちゅう) con đường (と).",ex:"学校の途中で友達に会った。(Gặp bạn trên đường đến trường.)"}, {id:87,u:"Unit 01 Danh từ A",k:"暮れ",h:"くれ",m:"Cuối năm, lúc xế chiều",mn:"Lúc mặt trời lặn xuống (暮) cuối ngày/cuối năm.",ex:"年の暮れは何かと忙しい。(Cuối năm lúc nào cũng bận rộn.)"}, {id:88,u:"Unit 01 Danh từ A",k:"当時",h:"とうじ",m:"Lúc đó, thời bấy giờ",mn:"Đúng vào (とう) thời điểm (じ) ấy.",ex:"当時はまだ学生だった。(Lúc đó tôi vẫn còn là sinh viên.)"}, {id:89,u:"Unit 01 Danh từ A",k:"週間",h:"しゅうかん",m:"Khoảng thời gian (mấy) tuần",mn:"Khoảng (かん) một tuần (しゅう).",ex:"2週間ほど旅行に行きます。(Tôi sẽ đi du lịch khoảng 2 tuần.)"}, {id:90,u:"Unit 01 Danh từ A",k:"期間",h:"きかん",m:"Thời hạn, khoảng thời gian",mn:"Khoảng (かん) thời kỳ (き) quy định.",ex:"申し込みの期間は来週までだ。(Thời hạn đăng ký là đến tuần sau.)"}, {id:91,u:"Unit 01 Danh từ A",k:"期限",h:"きげん",m:"Kỳ hạn, hạn chót",mn:"Giới hạn (げん) thời kỳ (き).",ex:"レポートの提出期限を守る。(Tuân thủ hạn chót nộp báo cáo.)"}, {id:92,u:"Unit 01 Danh từ A",k:"学期",h:"がっき",m:"Học kỳ",mn:"Thời kỳ (き) học tập (がく).",ex:"来週から新学期が始まる。(Từ tuần sau học kỳ mới sẽ bắt đầu.)"}, {id:93,u:"Unit 01 Danh từ A",k:"朝寝坊",h:"あさねぼう",m:"Ngủ nướng buổi sáng",mn:"Buổi sáng (あさ) ngủ (ね) quá giờ.",ex:"日曜日はいつも朝寝坊する。(Chủ nhật lúc nào tôi cũng ngủ nướng.)"}, {id:94,u:"Unit 01 Danh từ A",k:"夜更かし",h:"よふかし",m:"Thức khuya",mn:"Làm cho đêm (よ) trở nên sâu/khuya (ふかし).",ex:"試験の前に夜更かしして勉強する。(Thức khuya học bài trước kỳ thi.)"}, {id:95,u:"Unit 01 Danh từ A",k:"留守",h:"るす",m:"Vắng nhà",mn:"Ở lại (る) trông giữ (す) nhà khi chủ đi vắng.",ex:"留守の間に友達が来たらしい。(Hình như bạn đã đến lúc tôi vắng nhà.)"}, {id:96,u:"Unit 01 Danh từ A",k:"留守番",h:"るすばん",m:"Trông nhà",mn:"Phiên trực (ばん) trông nhà lúc vắng chủ (るす).",ex:"母が買い物に行っている間、私が留守番をした。(Trong lúc mẹ đi mua sắm thì tôi trông nhà.)"}, {id:97,u:"Unit 01 Danh từ A",k:"正月",h:"しょうがつ",m:"Tết, tháng Giêng",mn:"Tháng (がつ) đầu tiên chính thức (しょう) của năm.",ex:"お正月に家族みんなで集まる。(Vào dịp Tết cả gia đình quây quần bên nhau.)"}, {id:98,u:"Unit 01 Danh từ A",k:"盆",h:"ぼん",m:"Lễ Vu Lan (Obon giữa tháng 8)",mn:"Ngày lễ cúng tổ tiên truyền thống ở Nhật.",ex:"お盆休みには田舎へ帰る。(Kỳ nghỉ lễ Obon tôi về quê.)"}, {id:99,u:"Unit 01 Danh từ A",k:"大みそか",h:"おおみそか",m:"Đêm giao thừa (31/12)",mn:"Ngày cuối cùng lớn nhất (大) của năm.",ex:"大みそかにそばを食べる習慣がある。(Có phong tục ăn mì Soba vào đêm giao thừa.)"}, {id:100,u:"Unit 01 Danh từ A",k:"祝日",h:"しゅくじつ",m:"Ngày lễ quốc gia",mn:"Ngày (じつ) chúc mừng (しゅく) của cả nước.",ex:"明日は祝日なので学校は休みだ。(Ngày mai là ngày lễ nên trường được nghỉ.)"}, {id:101,u:"Unit 01 Danh từ A",k:"平日",h:"へいじつ",m:"Ngày thường (Thứ 2 – Thứ 6)",mn:"Những ngày (じつ) bình thường (へい).",ex:"平日は毎日会社に行く。(Ngày thường tôi đến công ty mỗi ngày.)"}, {id:102,u:"Unit 01 Danh từ A",k:"日付",h:"ひづけ",m:"Ngày tháng (ghi trên giấy tờ)",mn:"Gắn (づけ) ngày (ひ) lên văn bản.",ex:"書類に日付を書く。(Viết ngày tháng vào tài liệu.)"}, {id:103,u:"Unit 01 Danh từ A",k:"日中",h:"にっちゅう",m:"Ban ngày",mn:"Ở khoảng giữa (ちゅう) của ngày (にち).",ex:"日中は暖かくて過ごしやすい。(Ban ngày trời ấm áp dễ chịu.)"}, {id:104,u:"Unit 01 Danh từ A",k:"日程",h:"にってい",m:"Lịch trình",mn:"Hành trình (てい) theo từng ngày (にち).",ex:"旅行の日程を決める。(Quyết định lịch trình chuyến du lịch.)"}, {id:105,u:"Unit 01 Danh từ A",k:"日帰り",h:"ひがえり",m:"Đi về trong ngày",mn:"Đi và quay về (がえり) ngay trong ngày (ひ).",ex:"箱根へ日帰り旅行に行く。(Đi du lịch về trong ngày tới Hakone.)"}, {id:106,u:"Unit 01 Danh từ A",k:"順序",h:"じゅんじょ",m:"Thứ tự, trình tự",mn:"Tuần tự (じゅん) theo thứ bậc (じょ).",ex:"順序よく並べてください。(Hãy xếp theo đúng thứ tự.)"}, {id:107,u:"Unit 01 Danh từ A",k:"時期",h:"じき",m:"Thời kỳ, mùa vụ",mn:"Thời điểm (じ) và kỳ hạn (き).",ex:"桜が咲く時期になった。(Đã đến mùa hoa anh đào nở.)"}, {id:108,u:"Unit 01 Danh từ A",k:"現在",h:"げんざい",m:"Hiện tại, bây giờ",mn:"Đang hiện hữu (げん) tại đây (ざい).",ex:"現在、東京に住んでいます。(Hiện tại tôi đang sống ở Tokyo.)"}, {id:109,u:"Unit 01 Danh từ A",k:"臨時",h:"りんじ",m:"Lâm thời, đột xuất, tăng cường",mn:"Tạm thời ứng phó lúc lâm sự (りんじ).",ex:"台風のため臨時電車が出た。(Vì bão nên có chuyến tàu tăng cường đột xuất.)"}, {id:110,u:"Unit 01 Danh từ A",k:"費用",h:"ひよう",m:"Chi phí",mn:"Khoản tiêu phí (ひ) dùng cho việc gì đó (よう).",ex:"留学にはたくさんの費用がかかる。(Du học tốn rất nhiều chi phí.)"}, {id:111,u:"Unit 01 Danh từ A",k:"定価",h:"ていか",m:"Giá niêm yết, giá cố định",mn:"Giá trị (か) đã được quy định cố định (てい).",ex:"この本は定価の2割引で買った。(Tôi mua cuốn sách này giảm 20% so với giá bìa.)"}, {id:112,u:"Unit 01 Danh từ A",k:"割引",h:"わりびき",m:"Giảm giá, chiết khấu",mn:"Chia phần (わり) và kéo giảm xuống (びき).",ex:"学生割引で映画を見る。(Xem phim với giá giảm cho sinh viên.)"}, {id:113,u:"Unit 01 Danh từ A",k:"おまけ",h:"おまけ",m:"Tặng kèm, khuyến mãi thêm",mn:"Mua hàng được tặng thêm miễn phí gọi là おまけ.",ex:"ジュースを買ったらおもちゃがおまけについた。(Mua nước ngọt thì được tặng kèm đồ chơi.)"}, {id:114,u:"Unit 01 Danh từ A",k:"無料",h:"むりょう",m:"Miễn phí",mn:"Không có (む - vô) chi phí (りょう - liệu).",ex:"この美術館は子どもは無料だ。(Bảo tàng này miễn phí cho trẻ em.)"}, {id:115,u:"Unit 01 Danh từ A",k:"現金",h:"げんきん",m:"Tiền mặt",mn:"Tiền vàng (きん) hiện hữu ngay trước mắt (げん).",ex:"現金で支払う。(Thanh toán bằng tiền mặt.)"}, {id:116,u:"Unit 01 Danh từ A",k:"合計",h:"ごうけい",m:"Tổng cộng",mn:"Gộp lại (ごう - hợp) và tính toán (けい - kế).",ex:"全部で合計5000円になります。(Tất cả tổng cộng hết 5000 yên.)"}, {id:117,u:"Unit 01 Danh từ A",k:"収入",h:"しゅうにゅう",m:"Thu nhập",mn:"Khoản thu (しゅう) nhập vào (にゅう) túi.",ex:"収入が増える。(Thu nhập tăng lên.)"}, {id:118,u:"Unit 01 Danh từ A",k:"支出",h:"ししゅつ",m:"Chi tiêu",mn:"Khoản chi (し) xuất ra (しゅつ) ngoài.",ex:"収入より支出のほうが多い。(Chi tiêu nhiều hơn cả thu nhập.)"}, {id:119,u:"Unit 01 Danh từ A",k:"予算",h:"よさん",m:"Ngân sách, dự toán",mn:"Tính toán (さん) trước (よ - dự) số tiền.",ex:"旅行の予算を立てる。(Lập dự toán kinh phí cho chuyến du lịch.)"}, {id:120,u:"Unit 01 Danh từ A",k:"利益",h:"りえき",m:"Lợi nhuận, lợi ích",mn:"Điều có lợi (り) và có ích (えき).",ex:"会社に利益をもたらす。(Mang lại lợi nhuận cho công ty.)"} ); QUIZ_SETS.push({
+{id:181,u:"Unit 02 Danh từ B",k:"うわさ",h:"うわさ",m:"Tin đồn",mn:"Lời bàn tán truyền tai nhau.",ex:"二人が結婚するといううわさを聞いた。(Tôi nghe tin đồn hai người đó sắp kết hôn.)"},
+{id:182,u:"Unit 02 Danh từ B",k:"秘密",h:"ひみつ",m:"Bí mật",mn:"Giữ kín (ひ) và che giấu kỹ (みつ).",ex:"これは二人だけの秘密にしよう。(Hãy giữ chuyện này làm bí mật của riêng hai đứa nhé.)"},
+{id:183,u:"Unit 02 Danh từ B",k:"嘘",h:"うそ",m:"Lời nói dối",mn:"Điều không có thật.",ex:"嘘をついてはいけない。(Không được nói dối.)"},
+{id:184,u:"Unit 02 Danh từ B",k:"真実",h:"しんじつ",m:"Sự thật, chân lý",mn:"Điều chân thật (しん) và xác thực (じつ).",ex:"真実を話す。(Nói ra sự thật.)"},
+{id:185,u:"Unit 02 Danh từ B",k:"事実",h:"じじつ",m:"Sự thật, thực tế",mn:"Sự việc (じ) có thật ngoài đời (じつ).",ex:"それは事実と違う。(Điều đó khác với sự thật.)"},
+{id:186,u:"Unit 02 Danh từ B",k:"現実",h:"げんじつ",m:"Hiện thực, thực tế",mn:"Thực tế (じつ) đang hiện hữu (げん).",ex:"現実を受け入れる。(Chấp nhận hiện thực.)"},
+{id:187,u:"Unit 02 Danh từ B",k:"理想",h:"りそう",m:"Lý tưởng",mn:"Điều suy nghĩ (そう) hợp lẽ phải hoàn hảo (り).",ex:"理想と現実は違う。(Lý tưởng và thực tế khác nhau.)"},
+{id:188,u:"Unit 02 Danh từ B",k:"意見",h:"いけん",m:"Ý kiến",mn:"Cách nhìn nhận (けん) và suy nghĩ (い).",ex:"会議で自分の意見を言う。(Nêu ý kiến của bản thân trong cuộc họp.)"},
+{id:189,u:"Unit 02 Danh từ B",k:"考え",h:"かんがえ",m:"Suy nghĩ, quan điểm",mn:"Điều suy ngẫm trong đầu.",ex:"彼とは考えが合わない。(Tôi không hợp quan điểm với anh ấy.)"},
+{id:190,u:"Unit 02 Danh từ B",k:"結論",h:"けつろん",m:"Kết luận",mn:"Bàn luận (ろん) đi đến chốt lại (けつ).",ex:"話し合いの結果、結論が出た。(Sau khi thảo luận đã đi đến kết luận.)"},
+{id:191,u:"Unit 02 Danh từ B",k:"決定",h:"けってい",m:"Quyết định",mn:"Chốt lại (けつ) và ấn định (てい).",ex:"旅行の日程が決定した。(Lịch trình chuyến du lịch đã được quyết định.)"},
+{id:192,u:"Unit 02 Danh từ B",k:"判断",h:"はんだん",m:"Phán đoán, quyết định",mn:"Phân tích (はん) và quyết đoán (だん).",ex:"状況を見て正しく判断する。(Nhìn tình hình để phán đoán chính xác.)"},
+{id:193,u:"Unit 02 Danh từ B",k:"選択",h:"せんたく",m:"Sự lựa chọn",mn:"Tuyển chọn (せん) và lọc ra (たく).",ex:"正しい選択をする。(Đưa ra lựa chọn đúng đắn.)"},
+{id:194,u:"Unit 02 Danh từ B",k:"解決",h:"かいけつ",m:"Giải quyết",mn:"Tháo gỡ (かい) và chốt dứt điểm (けつ).",ex:"問題を解決する。(Giải quyết vấn đề.)"},
+{id:195,u:"Unit 02 Danh từ B",k:"対策",h:"たいさく",m:"Đối sách, biện pháp đối phó",mn:"Kế sách (さく) ứng phó (たい).",ex:"地震の対策を立てる。(Lập biện pháp đối phó động đất.)"},
+{id:196,u:"Unit 02 Danh từ B",k:"方法",h:"ほうほう",m:"Phương pháp, cách thức",mn:"Phương hướng (ほう) và phép tắc (ほう).",ex:"いい方法を思いついた。(Tôi đã nghĩ ra một phương pháp hay.)"},
+{id:197,u:"Unit 02 Danh từ B",k:"手段",h:"しゅだん",m:"Phương tiện, biện pháp",mn:"Cách thức (しゅ - thủ) và công đoạn (だん) thực hiện.",ex:"目的を達成するための手段。(Phương tiện để đạt được mục đích.)"},
+{id:198,u:"Unit 02 Danh từ B",k:"工夫",h:"くふう",m:"Sự sáng tạo, tìm tòi cải tiến",mn:"Bỏ công sức (くふう) nghĩ cách làm hay hơn.",ex:"料理の味を工夫する。(Sáng tạo cải tiến hương vị món ăn.)"},
+{id:199,u:"Unit 02 Danh từ B",k:"発見",h:"はっけん",m:"Phát hiện",mn:"Phát ra (はっ) và nhìn thấy (けん) điều mới.",ex:"新しい星を発見する。(Phát hiện ra ngôi sao mới.)"},
+{id:200,u:"Unit 02 Danh từ B",k:"発明",h:"はつめい",m:"Phát minh",mn:"Phát ra (はっ) và làm sáng tỏ (めい) thứ chưa từng có.",ex:"エジソンは電球を発明した。(Edison đã phát minh ra bóng đèn điện.)"}
+);
+QUIZ_SETS.push({
+id:"u2_1", title:"Unit 02: Luyện tập Danh từ B (121–200)", desc:"Cụm từ cố định và từ vựng trọng tâm Unit 02",
+qs:[
+{q:"自分の長所と（　）を知る。",opts:["たんしょ","けっかん","ふまん","しっぱい"],ans:0,exp:"Cặp từ trái nghĩa: 長所 (ưu điểm) và 短所 (nhược điểm)."},
+{q:"この薬はかぜに（　）がある。",opts:["こうか","えいきょう","けっか","げんいん"],ans:0,exp:"Cụm cố định: 効果がある (có hiệu quả/tác dụng)."},
+{q:"仕事でストレスが（　）。",opts:["たまる","ふえる","あがる","のびる"],ans:0,exp:"Cụm cố định: ストレスがたまる (tích tụ căng thẳng)."},
+{q:"（　）をついてはいけない。",opts:["うそ","ひみつ","うわさ","じょうだん"],ans:0,exp:"Cụm cố định: 嘘をつく (nói dối)."},
+{q:"問題が（　）する。",opts:["かいけつ","けってい","はんだん","せんたく"],ans:0,exp:"Cụm cố định: 問題が解決する (vấn đề được giải quyết)."}
+]
+});
+
+
+
+
